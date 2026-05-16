@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Login Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .login-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Masukkan Password</h2>
+    <input type="password" id="passwordInput" placeholder="Ketik password di sini...">
+    <button onclick="cekPassword()">Masuk</button>
+    <p class="error-message" id="errorMsg">Password salah! Coba lagi.</p>
+</div>
+
+<script>
+    function cekPassword() {
+        const input = document.getElementById("passwordInput").value;
+        const errorMsg = document.getElementById("errorMsg");
+
+        // Memeriksa apakah password yang dimasukkan adalah 123
+        if (input === "xxx123") {
+            // Sembunyikan pesan error jika sebelumnya muncul
+            errorMsg.style.display = "none"; 
+            // Pindahkan pengguna ke URL tujuan
+            window.location.href = "http://localhost:8158/Iii.html";
+        } else {
+            // Tampilkan pesan error jika password salah
+            errorMsg.style.display = "block";
+        }
+    }
+
+    // Menambahkan fungsi agar bisa menekan tombol 'Enter' untuk submit
+    document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            cekPassword();
+        }
+    });
+</script>
+
+</body>
+</html>
